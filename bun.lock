@@ -17,51 +17,6 @@
         "typescript": "^5.9.3",
       },
     },
-    "apps/cli": {
-      "name": "@aurocode/cli",
-      "version": "3.0.77",
-      "bin": {
-        "aurocode": "src/index.ts",
-      },
-      "dependencies": {
-        "@agentclientprotocol/sdk": "^0.16.1",
-        "@chat-adapter/discord": "^4.23.0",
-        "@chat-adapter/gchat": "^4.23.0",
-        "@chat-adapter/linear": "^4.23.0",
-        "@chat-adapter/slack": "^4.23.0",
-        "@chat-adapter/telegram": "^4.23.0",
-        "@chat-adapter/whatsapp": "^4.23.0",
-        "@clack/prompts": "^1.2.0",
-        "@aurocode/aurocode-hub": "workspace:*",
-        "@gramio/format": "^0.7.0",
-        "@opentui-ui/dialog": "^0.1.2",
-        "@opentui/core": "0.4.3",
-        "@opentui/react": "0.4.3",
-        "chat": "^4.23.0",
-        "commander": "^14.0.3",
-        "fzf": "^0.5.2",
-        "marked": "^15.0.12",
-        "nanoid": "^5.1.7",
-        "open": "^10.2.0",
-        "opentui-spinner": "^0.0.7",
-        "pino": "^10.3.1",
-        "posthog-node": "^5.8.0",
-        "react": "19.2.4",
-        "react-devtools-core": "^7.0.1",
-        "react-reconciler": "0.33.0",
-        "yaml": "^2.8.2",
-        "zod": "^4.1.11",
-      },
-      "devDependencies": {
-        "@aurocode/core": "workspace:*",
-        "@aurocode/shared": "workspace:*",
-        "@microsoft/tui-test": "^0.0.2",
-        "@types/bun": "^1.4.2",
-        "@types/react": "19.2.14",
-        "tuistory": "^0.10.1",
-        "vitest": "^4.0.18",
-      },
-    },
     "apps/aurocode-hub": {
       "name": "@aurocode/aurocode-hub",
       "version": "0.0.0",
@@ -75,9 +30,9 @@
       "name": "@aurocode/aurocode-hub-webview",
       "version": "0.0.0",
       "dependencies": {
-        "@base-ui/react": "^1.3.0",
         "@aurocode/shared": "workspace:*",
         "@aurocode/ui": "workspace:*",
+        "@base-ui/react": "^1.3.0",
         "@fontsource-variable/geist-mono": "^5.2.8",
         "@fontsource-variable/inter": "^5.2.8",
         "@radix-ui/react-use-controllable-state": "^1.2.2",
@@ -131,15 +86,49 @@
         "vite": "^8.0.0",
       },
     },
-    "apps/examples/cli-agent": {
-      "name": "@aurocode/example-cli-agent",
-      "version": "0.0.0",
+    "apps/cli": {
+      "name": "@aurocode/cli",
+      "version": "3.0.77",
+      "bin": {
+        "aurocode": "src/index.ts",
+      },
       "dependencies": {
-        "@aurocode/sdk": "workspace:*",
-        "zod": "^4.3.6",
+        "@agentclientprotocol/sdk": "^0.16.1",
+        "@aurocode/aurocode-hub": "workspace:*",
+        "@chat-adapter/discord": "^4.23.0",
+        "@chat-adapter/gchat": "^4.23.0",
+        "@chat-adapter/linear": "^4.23.0",
+        "@chat-adapter/slack": "^4.23.0",
+        "@chat-adapter/telegram": "^4.23.0",
+        "@chat-adapter/whatsapp": "^4.23.0",
+        "@clack/prompts": "^1.2.0",
+        "@gramio/format": "^0.7.0",
+        "@opentui-ui/dialog": "^0.1.2",
+        "@opentui/core": "0.4.3",
+        "@opentui/react": "0.4.3",
+        "chat": "^4.23.0",
+        "commander": "^14.0.3",
+        "fzf": "^0.5.2",
+        "marked": "^15.0.12",
+        "nanoid": "^5.1.7",
+        "open": "^10.2.0",
+        "opentui-spinner": "^0.0.7",
+        "pino": "^10.3.1",
+        "posthog-node": "^5.8.0",
+        "react": "19.2.4",
+        "react-devtools-core": "^7.0.1",
+        "react-reconciler": "0.33.0",
+        "yaml": "^2.8.2",
+        "zod": "^4.1.11",
       },
       "devDependencies": {
-        "typescript": "^5.9.3",
+        "@aurocode/core": "workspace:*",
+        "@aurocode/shared": "workspace:*",
+        "@microsoft/tui-test": "^0.0.2",
+        "@types/bun": "^1.4.2",
+        "@types/react": "19.2.14",
+        "tuistory": "^0.10.1",
+        "vitest": "^4.0.18",
       },
     },
     "apps/examples/aurocode-core-cli-agent": {
@@ -147,6 +136,17 @@
       "version": "0.0.0",
       "dependencies": {
         "@aurocode/sdk": "workspace:*",
+      },
+      "devDependencies": {
+        "typescript": "^5.9.3",
+      },
+    },
+    "apps/examples/cli-agent": {
+      "name": "@aurocode/example-cli-agent",
+      "version": "0.0.0",
+      "dependencies": {
+        "@aurocode/sdk": "workspace:*",
+        "zod": "^4.3.6",
       },
       "devDependencies": {
         "typescript": "^5.9.3",
@@ -169,11 +169,11 @@
       "dependencies": {
         "@ai-sdk/gateway": "^4.0.110",
         "@ai-sdk/openai": "^4.0.91",
-        "@base-ui/react": "^1.2.0",
         "@aurocode/core": "workspace:*",
         "@aurocode/llms": "workspace:*",
         "@aurocode/shared": "workspace:*",
         "@aurocode/ui": "workspace:*",
+        "@base-ui/react": "^1.2.0",
         "@fontsource-variable/geist-mono": "^5.2.8",
         "@fontsource-variable/inter": "^5.2.8",
         "@hookform/resolvers": "^3.9.1",
@@ -309,9 +309,9 @@
       "name": "webview",
       "version": "0.0.0",
       "dependencies": {
-        "@base-ui/react": "^1.3.0",
         "@aurocode/shared": "workspace:*",
         "@aurocode/ui": "workspace:*",
+        "@base-ui/react": "^1.3.0",
         "@fontsource-variable/geist": "^5.2.8",
         "@radix-ui/react-use-controllable-state": "^1.2.2",
         "@rive-app/react-webgl2": "^4.27.2",
@@ -369,11 +369,11 @@
       "version": "4.1.30",
       "dependencies": {
         "@anthropic-ai/sdk": "^0.37.0",
-        "@bufbuild/protobuf": "^2.2.5",
         "@aurocode/agents": "workspace:*",
         "@aurocode/core": "workspace:*",
         "@aurocode/llms": "workspace:*",
         "@aurocode/shared": "workspace:*",
+        "@bufbuild/protobuf": "^2.2.5",
         "@google/genai": "^1.30.0",
         "@grpc/grpc-js": "^1.9.15",
         "@grpc/proto-loader": "^0.7.13",
@@ -691,7 +691,7 @@
         "@types/proxy-from-env": "^1.0.4",
         "@types/ws": "^8.18.1",
         "posthog-node": "^5.8.0",
-        "skills": "1.7.2",
+        "skills": "1.12.2",
       },
       "peerDependencies": {
         "posthog-node": "^5.8.0",
@@ -714,8 +714,8 @@
         "@ai-sdk/openai-compatible": "^3.0.67",
         "@ai-sdk/provider": "^4.0.26",
         "@ai-sdk/provider-utils": "^5.0.58",
-        "@aws-sdk/credential-providers": "^3.922.0",
         "@aurocode/shared": "workspace:*",
+        "@aws-sdk/credential-providers": "^3.922.0",
         "@jerome-benoit/sap-ai-provider": "5.0.3",
         "@openrouter/ai-sdk-provider": "^3",
         "@streamparser/json": "^0.0.21",
@@ -916,6 +916,42 @@
 
     "@asamuzakjp/css-color": ["@asamuzakjp/css-color@3.2.0", "", { "dependencies": { "@csstools/css-calc": "^2.1.3", "@csstools/css-color-parser": "^3.0.9", "@csstools/css-parser-algorithms": "^3.0.4", "@csstools/css-tokenizer": "^3.0.3", "lru-cache": "^10.4.3" } }, "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw=="],
 
+    "@aurocode/agents": ["@aurocode/agents@workspace:sdk/packages/agents"],
+
+    "@aurocode/aurocode-hub": ["@aurocode/aurocode-hub@workspace:apps/aurocode-hub"],
+
+    "@aurocode/aurocode-hub-webview": ["@aurocode/aurocode-hub-webview@workspace:apps/aurocode-hub/src/webview"],
+
+    "@aurocode/cli": ["@aurocode/cli@workspace:apps/cli"],
+
+    "@aurocode/code": ["@aurocode/code@workspace:apps/examples/desktop-app"],
+
+    "@aurocode/core": ["@aurocode/core@workspace:sdk/packages/core"],
+
+    "@aurocode/example-aurocode-core-cli-agent": ["@aurocode/example-aurocode-core-cli-agent@workspace:apps/examples/aurocode-core-cli-agent"],
+
+    "@aurocode/example-cli-agent": ["@aurocode/example-cli-agent@workspace:apps/examples/cli-agent"],
+
+    "@aurocode/example-code-review-bot": ["@aurocode/example-code-review-bot@workspace:apps/examples/code-review-bot"],
+
+    "@aurocode/example-multi-agent": ["@aurocode/example-multi-agent@workspace:apps/examples/multi-agent"],
+
+    "@aurocode/example-quickstart": ["@aurocode/example-quickstart@workspace:apps/examples/quickstart"],
+
+    "@aurocode/llms": ["@aurocode/llms@workspace:sdk/packages/llms"],
+
+    "@aurocode/menubar": ["@aurocode/menubar@workspace:apps/examples/menubar"],
+
+    "@aurocode/sdk": ["@aurocode/sdk@workspace:sdk/packages/sdk"],
+
+    "@aurocode/shared": ["@aurocode/shared@workspace:sdk/packages/shared"],
+
+    "@aurocode/ui": ["@aurocode/ui@workspace:sdk/packages/ui"],
+
+    "@aurocode/vscode": ["@aurocode/vscode@workspace:apps/examples/vscode"],
+
+    "@aurocode/vscode-rollout": ["@aurocode/vscode-rollout@workspace:apps/vscode-rollout"],
+
     "@aws-sdk/core": ["@aws-sdk/core@3.977.9", "", { "dependencies": { "@aws-sdk/types": "^3.974.5", "@aws-sdk/xml-builder": "^3.972.40", "@aws/lambda-invoke-store": "^0.3.0", "@smithy/core": "^3.33.3", "@smithy/signature-v4": "^5.6.12", "@smithy/types": "^4.17.2", "bowser": "^2.11.0", "tslib": "^2.6.2" } }, "sha512-reqPFEQrZxDZpeGj4PFMepBeR5LGYHRqq/L0motTzgFkCRBA4rFdaVXDSLYyGHhxVz7sT2PDnPN9CluGSfgyJA=="],
 
     "@aws-sdk/credential-provider-cognito-identity": ["@aws-sdk/credential-provider-cognito-identity@3.972.69", "", { "dependencies": { "@aws-sdk/nested-clients": "^3.997.44", "@aws-sdk/types": "^3.974.5", "@smithy/core": "^3.33.3", "@smithy/types": "^4.17.2", "tslib": "^2.6.2" } }, "sha512-vpsh9VWmQVC/nsdzf72F2yUMBOFT1aq+hoLseYV03zjVXVHkjqSNJskFRKPFxc3MRFrHNbSSmOwsbYE15u9ecw=="],
@@ -1099,42 +1135,6 @@
     "@clack/core": ["@clack/core@1.4.3", "", { "dependencies": { "fast-wrap-ansi": "^0.2.0", "sisteransi": "^1.0.5" } }, "sha512-/kr3UWNtdJfxZtPgDqUOmG2pvwlmcLGheex5yiZKdwbzZJxhV+HMNR9QNmyY5cGwTNV6LrR7Jtp+KjhUAP1qBQ=="],
 
     "@clack/prompts": ["@clack/prompts@1.7.0", "", { "dependencies": { "@clack/core": "1.4.3", "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^1.0.5" } }, "sha512-y7/yvZ2TPAnR9+jnc00klvNNLkJiXFFrQA/hlLCcxA9a2A4zQIOimyFQ9XfwYKiGD1fb5GY8vbKIIgO8d5Tb2A=="],
-
-    "@aurocode/agents": ["@aurocode/agents@workspace:sdk/packages/agents"],
-
-    "@aurocode/cli": ["@aurocode/cli@workspace:apps/cli"],
-
-    "@aurocode/aurocode-hub": ["@aurocode/aurocode-hub@workspace:apps/aurocode-hub"],
-
-    "@aurocode/aurocode-hub-webview": ["@aurocode/aurocode-hub-webview@workspace:apps/aurocode-hub/src/webview"],
-
-    "@aurocode/code": ["@aurocode/code@workspace:apps/examples/desktop-app"],
-
-    "@aurocode/core": ["@aurocode/core@workspace:sdk/packages/core"],
-
-    "@aurocode/example-cli-agent": ["@aurocode/example-cli-agent@workspace:apps/examples/cli-agent"],
-
-    "@aurocode/example-aurocode-core-cli-agent": ["@aurocode/example-aurocode-core-cli-agent@workspace:apps/examples/aurocode-core-cli-agent"],
-
-    "@aurocode/example-code-review-bot": ["@aurocode/example-code-review-bot@workspace:apps/examples/code-review-bot"],
-
-    "@aurocode/example-multi-agent": ["@aurocode/example-multi-agent@workspace:apps/examples/multi-agent"],
-
-    "@aurocode/example-quickstart": ["@aurocode/example-quickstart@workspace:apps/examples/quickstart"],
-
-    "@aurocode/llms": ["@aurocode/llms@workspace:sdk/packages/llms"],
-
-    "@aurocode/menubar": ["@aurocode/menubar@workspace:apps/examples/menubar"],
-
-    "@aurocode/sdk": ["@aurocode/sdk@workspace:sdk/packages/sdk"],
-
-    "@aurocode/shared": ["@aurocode/shared@workspace:sdk/packages/shared"],
-
-    "@aurocode/ui": ["@aurocode/ui@workspace:sdk/packages/ui"],
-
-    "@aurocode/vscode": ["@aurocode/vscode@workspace:apps/examples/vscode"],
-
-    "@aurocode/vscode-rollout": ["@aurocode/vscode-rollout@workspace:apps/vscode-rollout"],
 
     "@colors/colors": ["@colors/colors@1.6.0", "", {}, "sha512-Ir+AOibqzrIsL6ajt3Rz3LskB7OiMVHqltZmspbW/TJuTVuyOMirVqAkjfY6JISiLHgyNqicAC8AyHHGzNd/dA=="],
 
@@ -2870,6 +2870,8 @@
 
     "atomically": ["atomically@1.7.0", "", {}, "sha512-Xcz9l0z7y9yQ9rdDaxlmaI4uJHf/T8g9hOEzJcsEqX2SjCj4J20uK7+ldkDHMbpJDK76wF7xEIgxc/vSlsfw5w=="],
 
+    "aurocode-agent-squad-plugin": ["aurocode-agent-squad-plugin@workspace:sdk/examples/plugins/agents-squad"],
+
     "autoprefixer": ["autoprefixer@10.5.4", "", { "dependencies": { "browserslist": "^4.28.6", "caniuse-lite": "^1.0.30001806", "fraction.js": "^5.3.4", "picocolors": "^1.1.1", "postcss-value-parser": "^4.2.0" }, "peerDependencies": { "postcss": "^8.1.0" }, "bin": { "autoprefixer": "bin/autoprefixer" } }, "sha512-MaU0U/za7N3r6brxD4YB/l4NSrFzLPlANv6wEuQVaIPlD3L4W9rFcQPbL/EilY9BHhHvhfcz3gInDLrEtWT4EA=="],
 
     "aws4fetch": ["aws4fetch@1.0.20", "", {}, "sha512-/djoAN709iY65ETD6LKCtyyEI04XIBP5xVvfmNxsEP0uJB5tyaGBztSryRr4HqMStr9R06PisQE7m9zDTXKu6g=="],
@@ -3015,8 +3017,6 @@
     "cli-truncate": ["cli-truncate@5.2.0", "", { "dependencies": { "slice-ansi": "^8.0.0", "string-width": "^8.2.0" } }, "sha512-xRwvIOMGrfOAnM1JYtqQImuaNtDEv9v6oIYAs4LIHwTiKee8uwvIi363igssOC0O5U04i4AlENs79LQLu9tEMw=="],
 
     "client-only": ["client-only@0.0.1", "", {}, "sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA=="],
-
-    "aurocode-agent-squad-plugin": ["aurocode-agent-squad-plugin@workspace:sdk/examples/plugins/agents-squad"],
 
     "cliui": ["cliui@8.0.1", "", { "dependencies": { "string-width": "^4.2.0", "strip-ansi": "^6.0.1", "wrap-ansi": "^7.0.0" } }, "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ=="],
 
@@ -4222,6 +4222,8 @@
 
     "normalize-path": ["normalize-path@3.0.0", "", {}, "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA=="],
 
+    "nostics": ["nostics@1.4.0", "", {}, "sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA=="],
+
     "npm-run-path": ["npm-run-path@6.0.0", "", { "dependencies": { "path-key": "^4.0.0", "unicorn-magic": "^0.3.0" } }, "sha512-9qny7Z9DsQU8Ou39ERsPU4OZQlSTP47ShQzuKZ6PRXpYLtIFgl/DEBYEXKlvcEa+9tHVcK8CF81Y2V72qaZhWA=="],
 
     "nth-check": ["nth-check@2.1.1", "", { "dependencies": { "boolbase": "^1.0.0" } }, "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w=="],
@@ -4692,7 +4694,7 @@
 
     "sisteransi": ["sisteransi@1.0.5", "", {}, "sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg=="],
 
-    "skills": ["skills@1.7.2", "", { "dependencies": { "tar": "^7.5.20", "yaml": "^2.8.3" }, "bin": { "skills": "bin/cli.mjs", "add-skill": "bin/cli.mjs" } }, "sha512-j+GzyF/oNahsjjjup6y3lJpFkC1lQjIkf4kAMXICA1hboBqi0fAGXAGoE4x9FRZiP1br/YE9+L3/Tqq6PIAe0A=="],
+    "skills": ["skills@1.12.2", "", { "dependencies": { "nostics": "^1.4.0", "tar": "^8.1.5", "yaml": "^2.9.1" }, "bin": { "skills": "bin/cli.mjs", "add-skill": "bin/cli.mjs" } }, "sha512-pXKuBx29GnNqtZcXRmb8tyHhk+IrV62UCLWG0ADeKcsEmlybkWjyy5LG9Lk+JOHBj8g8DmJDj/pKhh/tNoRbeQ=="],
 
     "slash": ["slash@5.1.0", "", {}, "sha512-ZA6oR3T/pEyuqwMgAKT0/hAv8oAXckzbkmR0UkUosQ+Mc4RxGoJkRmwHgHufaenlyAgE1Mxgpdcrf75y6XcnDg=="],
 
@@ -5162,16 +5164,6 @@
 
     "@asamuzakjp/css-color/lru-cache": ["lru-cache@10.4.3", "", {}, "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ=="],
 
-    "@babel/code-frame/js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
-
-    "@babel/core/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
-
-    "@babel/helper-compilation-targets/lru-cache": ["lru-cache@5.1.1", "", { "dependencies": { "yallist": "^3.0.2" } }, "sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w=="],
-
-    "@babel/helper-compilation-targets/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
-
-    "@babel/helper-create-class-features-plugin/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
-
     "@aurocode/aurocode-hub-webview/@types/node": ["@types/node@24.13.3", "", { "dependencies": { "undici-types": "~7.18.0" } }, "sha512-Dh8vAsV36ig5wa9OX4pXvMc9D3Veibfw2wix0CUwYODLD8nkj9UsLjASr49nPg+2eKzxhBV+v7L8pXvT4e639Q=="],
 
     "@aurocode/code/@types/react-dom": ["@types/react-dom@19.2.3", "", { "peerDependencies": { "@types/react": "^19.2.0" } }, "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ=="],
@@ -5197,6 +5189,16 @@
     "@aurocode/vscode-rollout/@types/vscode": ["@types/vscode@1.84.0", "", {}, "sha512-lCGOSrhT3cL+foUEqc8G1PVZxoDbiMmxgnUZZTEnHF4mC47eKAUtBGAuMLY6o6Ua8PAuNCoKXbqPmJd1JYnQfg=="],
 
     "@aurocode/vscode-rollout/esbuild": ["esbuild@0.25.12", "", { "optionalDependencies": { "@esbuild/aix-ppc64": "0.25.12", "@esbuild/android-arm": "0.25.12", "@esbuild/android-arm64": "0.25.12", "@esbuild/android-x64": "0.25.12", "@esbuild/darwin-arm64": "0.25.12", "@esbuild/darwin-x64": "0.25.12", "@esbuild/freebsd-arm64": "0.25.12", "@esbuild/freebsd-x64": "0.25.12", "@esbuild/linux-arm": "0.25.12", "@esbuild/linux-arm64": "0.25.12", "@esbuild/linux-ia32": "0.25.12", "@esbuild/linux-loong64": "0.25.12", "@esbuild/linux-mips64el": "0.25.12", "@esbuild/linux-ppc64": "0.25.12", "@esbuild/linux-riscv64": "0.25.12", "@esbuild/linux-s390x": "0.25.12", "@esbuild/linux-x64": "0.25.12", "@esbuild/netbsd-arm64": "0.25.12", "@esbuild/netbsd-x64": "0.25.12", "@esbuild/openbsd-arm64": "0.25.12", "@esbuild/openbsd-x64": "0.25.12", "@esbuild/openharmony-arm64": "0.25.12", "@esbuild/sunos-x64": "0.25.12", "@esbuild/win32-arm64": "0.25.12", "@esbuild/win32-ia32": "0.25.12", "@esbuild/win32-x64": "0.25.12" }, "bin": { "esbuild": "bin/esbuild" } }, "sha512-bbPBYYrtZbkt6Os6FiTLCTFxvq4tt3JKall1vRwshA3fdVztsLAatFaZobhkBC8/BrPetoa0oksYoKXoG4ryJg=="],
+
+    "@babel/code-frame/js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
+
+    "@babel/core/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
+
+    "@babel/helper-compilation-targets/lru-cache": ["lru-cache@5.1.1", "", { "dependencies": { "yallist": "^3.0.2" } }, "sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w=="],
+
+    "@babel/helper-compilation-targets/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
+
+    "@babel/helper-create-class-features-plugin/semver": ["semver@6.3.1", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA=="],
 
     "@cspotcode/source-map-support/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.9", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.0.3", "@jridgewell/sourcemap-codec": "^1.4.10" } }, "sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ=="],
 
@@ -6290,6 +6292,8 @@
 
     "simple-swizzle/is-arrayish": ["is-arrayish@0.3.4", "", {}, "sha512-m6UrgzFVUYawGBh1dUsWR5M2Clqic9RVXC/9f8ceNlv2IcO9j9J/z8UoCLPqtsPBFNzEpfR3xftohbfqDx8EQA=="],
 
+    "skills/yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
+
     "slice-ansi/ansi-styles": ["ansi-styles@6.2.3", "", {}, "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg=="],
 
     "slice-ansi/is-fullwidth-code-point": ["is-fullwidth-code-point@5.1.0", "", { "dependencies": { "get-east-asian-width": "^1.3.1" } }, "sha512-5XHYaSyiqADb4RnZ1Bdad6cPp8Toise4TzEjcOYDHZkTCbKgiUl7WTUCpNWHuxmDt91wnsZBc9xinNzopv3JMQ=="],
@@ -6424,8 +6428,6 @@
 
     "@anthropic-ai/sdk/@types/node/undici-types": ["undici-types@5.26.5", "", {}, "sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA=="],
 
-    "@babel/helper-compilation-targets/lru-cache/yallist": ["yallist@3.1.1", "", {}, "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="],
-
     "@aurocode/aurocode-hub-webview/@types/node/undici-types": ["undici-types@7.18.2", "", {}, "sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w=="],
 
     "@aurocode/vscode-rollout/@types/node/undici-types": ["undici-types@6.21.0", "", {}, "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ=="],
@@ -6481,6 +6483,8 @@
     "@aurocode/vscode-rollout/esbuild/@esbuild/win32-ia32": ["@esbuild/win32-ia32@0.25.12", "", { "os": "win32", "cpu": "ia32" }, "sha512-HkqnmmBoCbCwxUKKNPBixiWDGCpQGVsrQfJoVGYLPT41XWF8lHuE5N6WhVia2n4o5QK5M4tYr21827fNhi4byQ=="],
 
     "@aurocode/vscode-rollout/esbuild/@esbuild/win32-x64": ["@esbuild/win32-x64@0.25.12", "", { "os": "win32", "cpu": "x64" }, "sha512-alJC0uCZpTFrSL0CCDjcgleBXPnCrEAhTBILpeAp7M/OFgoqtAetfBzX0xM00MUsVVPpVjlPuMbREqnZCXaTnA=="],
+
+    "@babel/helper-compilation-targets/lru-cache/yallist": ["yallist@3.1.1", "", {}, "sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g=="],
 
     "@dotenvx/dotenvx/execa/get-stream": ["get-stream@6.0.1", "", {}, "sha512-ts6Wi+2j3jQjqi70w5AlN8DFnkSwC+MqmxEzdEALB2qXZYV3X/b1CTfgPLGJNMeAWxdPfU8FO1ms3NUfaHCPYg=="],
 
