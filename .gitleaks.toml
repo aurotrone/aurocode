@@ -1,0 +1,4 @@
+title = "Aurocode SDK secret scanning"
+
+[extend]
+useDefault = true

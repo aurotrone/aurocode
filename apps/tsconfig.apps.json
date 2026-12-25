@@ -1,0 +1,31 @@
+{
+	"compilerOptions": {
+		"paths": {
+			"@aurocode/agents": ["../sdk/packages/agents/src/index.ts"],
+			"@aurocode/agents/*": [
+				"../sdk/packages/agents/src/*",
+				"../sdk/packages/agents/src/*/index.ts"
+			],
+			"@aurocode/aurocode-hub": ["./aurocode-hub/src/server.ts"],
+			"@aurocode/core": ["../sdk/packages/core/src/index.ts"],
+			"@aurocode/core/hub/daemon-entry": [
+				"../sdk/packages/core/src/hub/daemon/entry.ts"
+			],
+			"@aurocode/core/*": [
+				"../sdk/packages/core/src/*",
+				"../sdk/packages/core/src/*/index.ts"
+			],
+			"@aurocode/core/telemetry": [
+				"../sdk/packages/core/src/services/telemetry/index.ts"
+			],
+			"@aurocode/llms": ["../sdk/packages/llms/src/index.ts"],
+			"@aurocode/shared": ["../sdk/packages/shared/src/index.ts"],
+			"@aurocode/shared/storage": ["../sdk/packages/shared/src/storage/index.ts"],
+			"@aurocode/shared/db": ["../sdk/packages/shared/src/db/index.ts"],
+			"@aurocode/shared/*": [
+				"../sdk/packages/shared/src/*",
+				"../sdk/packages/shared/src/*/index.ts"
+			]
+		}
+	}
+}

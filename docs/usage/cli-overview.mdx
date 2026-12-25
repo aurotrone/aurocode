@@ -1,0 +1,147 @@
+---
+title: "CLI Overview"
+sidebarTitle: "CLI Overview"
+description: "Use Aurocode CLI for interactive terminal sessions and automated headless workflows."
+---
+
+## Prerequisites
+
+- Aurocode CLI installed (install via `npm i -g aurocode`)
+- Provider authenticated (`aurocode auth`) — use the Aurocode Provider, AurocodePass, or your own provider key ([Authorization Guide](/getting-started/authorizing-with-aurocode#cli-setup))
+
+## Quick Start
+
+```bash
+# Interactive session
+aurocode
+
+# Run one task immediately
+aurocode "refactor this module to use async/await"
+
+# Structured output for scripts
+aurocode --json "list TODO comments"
+```
+
+## Headless mode
+
+Use headless mode for scripts/automation and processable output.
+
+Headless is triggered when using flags like `--json`, when stdin is piped, or when output is redirected.
+
+#### When headless activates
+
+| Invocation | Reason |
+|---|---|
+| `aurocode --json "task"` | JSON output mode |
+| `cat file \| aurocode "task"` | stdin is piped |
+| `aurocode "task" > output.txt` | stdout is redirected |
+
+```bash
+# CI/script style execution
+git diff | aurocode "review these changes"
+
+# JSON for parsing: print only the final answer
+aurocode --json "summarize this changelog" | jq -r 'select(.type == "run_result") | .text'
+```
+
+See: [Headless Mode](#headless-mode)
+
+### Autonomous execution
+
+For fully unattended runs, use auto-approval:
+
+```bash
+aurocode --auto-approve true "run tests and fix failures"
+```
+
+Mode selection also works in headless runs:
+
+```bash
+# plan-first
+aurocode -p "design migration plan"
+
+# act immediately (default)
+aurocode "apply migration"
+```
+
+<Warning>
+Autonomous execution can modify files and run commands without further prompts. Use a clean branch and review results.
+</Warning>
+
+## High-Value Commands
+
+```bash
+aurocode --help
+aurocode <command> --help
+```
+
+| Command | Purpose |
+|---|---|
+| `aurocode` | Start interactive mode or run a prompt |
+| `aurocode auth` | Authenticate and set provider/model |
+| `aurocode config` | Show the current configuration |
+| `aurocode mcp` | Manage MCP servers |
+| `aurocode doctor` | Diagnose/fix configuration issues |
+| `aurocode history` | Show and manage task history |
+| `aurocode schedule` | Manage scheduled tasks |
+| `aurocode hub` | Manage local hub daemon |
+| `aurocode kanban` | Run the Kanban app |
+
+## Most-Used Global Flags
+
+Source of truth: [CLI Reference](/cli/cli-reference)
+
+| Flag | Purpose |
+|---|---|
+| `-p, --plan` | Start in Plan mode |
+| `--auto-approve <boolean>` | Global tool auto-approval (`true`/`false`, default `true`) |
+| `-m, --model <model>` | Override model for this run |
+| `-P, --provider <id>` | Override provider for this run |
+| `-c, --cwd <path>` | Set working directory |
+| `--config <dir>` | Use config directory |
+| `--data-dir <dir>` | Use isolated local state |
+| `--json` | Output newline-delimited JSON messages |
+| `--thinking <level>` | Set reasoning effort: `none\|low\|medium\|high\|xhigh`. Bare `--thinking` uses `medium`. Without the flag, Aurocode uses the level you last chose with `/model`, or else the provider's default |
+| `-t, --timeout <seconds>` | Set task timeout |
+
+## Automation Patterns
+
+### Pipe context in
+
+```bash
+cat README.md | aurocode "summarize key setup steps"
+git diff | aurocode "review for potential regressions"
+```
+
+### Chain tasks
+
+```bash
+git diff | aurocode "explain these changes" | aurocode "write a commit message"
+```
+
+### Restrict command execution
+
+The CLI has no allow or deny list for shell commands. To block commands, use a `PreToolUse` hook that cancels `run_commands` calls you don't allow, like the [.aurocodeignore hook](/customization/aurocodeignore#enforcing-aurocodeignore-with-a-hook).
+
+### Include images in tasks
+
+Mention an image file with `@` and the CLI attaches it to the prompt:
+
+```bash
+aurocode "fix the UI shown in @./design-mockup.png"
+```
+
+### Set execution timeout
+
+```bash
+aurocode --timeout 600 "run full test suite"
+```
+
+## JSON Output Schema
+
+When you give Aurocode a task with `--json`, each line is a JSON object with a `type`. Agent events arrive as `agent_event` lines, and a `run_result` line holds the final `text` when the run finishes. The [CLI Reference](/cli/cli-reference#json-output-for-agent-runs) describes the line types.
+
+## Next Steps
+
+- [CLI Reference](/cli/cli-reference)
+- [ACP](/usage/acp) — use Aurocode as the coding agent in Zed, JetBrains IDEs, Neovim, and other ACP clients

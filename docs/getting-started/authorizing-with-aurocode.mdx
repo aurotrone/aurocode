@@ -1,0 +1,106 @@
+---
+title: "Authorization"
+description: "Authenticate with Aurocode and choose your first AI model"
+---
+
+<Warning>
+Aurocode is joining Replit. New Aurocode account sign-ups are closed, and Aurocode credits and AurocodePass work until January 15, 2027. See [what's changing and how to keep using Aurocode](/joining-replit).
+</Warning>
+
+Aurocode connects to AI models through a **provider**. You have three common paths:
+
+- **Aurocode (usage-billing)** (recommended): sign in with Google/GitHub/email, no API key setup.
+- **AurocodePass**: a $9.99/month subscription provider that offers 2-5x the usage on popular open coding models compared to standard API rate.
+- **Bring Your Own Key (BYOK)**: use your own provider credentials (cloud or local runtimes).
+
+## Menu
+
+- [IDE Setup](#ide-setup)
+- [CLI Setup](#cli-setup)
+
+## IDE Setup
+
+<Steps>
+  <Step title="Open Aurocode Settings">
+    Click the settings icon (⚙️) in the Aurocode panel.
+  </Step>
+
+  <Step title="Select Provider">
+    Choose your desired provider from the **API Provider** dropdown.
+  </Step>
+
+  <Step title="Authenticate">
+    - **Aurocode (usage-billing):** Click **Sign In** and complete OAuth.
+    - **AurocodePass:** Select **AurocodePass**, click **Sign In**, and subscribe if prompted.
+    - **BYOK cloud provider:** Paste your API key into the **API Key** field.
+    - **Local runtime (Ollama/LM Studio):** no key needed; ensure runtime is running.
+  </Step>
+
+  <Step title="Select Model">
+    Choose your desired model from the **Model** dropdown.
+  </Step>
+</Steps>
+
+## Provider Options
+
+### Aurocode (usage-billing)
+
+- One sign-in, no key management
+- Built-in billing and free model options
+- Access to multiple providers from one account
+
+Add credits in Aurocode settings or at [app.aurocode.bot/dashboard](https://app.aurocode.bot/dashboard).
+
+### AurocodePass
+
+- Flat **$9.99/month** subscription
+- 2-5x the usage on popular open coding models compared to standard API rate
+- Curated open coding models including GLM, Kimi, DeepSeek, and MiMo
+
+Subscribe from the [AurocodePass dashboard](https://app.aurocode.bot/dashboard/subscription?personal=true), then select **AurocodePass** as your provider in Aurocode. See the [AurocodePass guide](/getting-started/aurocodepass) for included models and reference pricing.
+
+### BYOK (cloud + local)
+
+### Cloud Providers
+
+| Provider | Best For | Setup Guide |
+|----------|----------|-------------|
+| **OpenRouter** | Multiple models, competitive pricing | [Setup](/provider-config/openrouter) |
+| **Anthropic** | Direct Claude access | [Setup](/provider-config/anthropic) |
+| **Claude Code** | Claude Max/Pro subscription | [Setup](/provider-config/anthropic) |
+| **OpenAI** | GPT models | [Setup](/provider-config/openai) |
+| **Google Gemini** | Gemini models | [Setup](/provider-config/google-gemini) |
+| **AWS Bedrock** | Enterprise | [Setup](/provider-config/aws-bedrock/api-key) |
+| **DeepSeek** | Great value | [Setup](/provider-config/deepseek) |
+
+### Local Models
+
+Run models on your own hardware for complete privacy and zero per-request costs.
+
+| Provider | Best For | Setup Guide |
+|----------|----------|-------------|
+| **Ollama** | CLI-based local runtime | [Setup](/running-models-locally/overview#runtime-options) |
+| **LM Studio** | GUI-based local runtime | [Setup](/running-models-locally/overview#runtime-options) |
+
+Local models require sufficient hardware (especially GPU memory). See [Running Models Locally](/running-models-locally/overview) for requirements.
+
+## CLI Setup
+
+```bash
+# Authenticate from the terminal
+aurocode auth
+
+# Shorthand
+aurocode a
+```
+
+Runs the same auth flow as IDE setup.
+
+## Troubleshooting
+
+| Issue | Fix |
+|-------|-----|
+| "Unauthorized: Please sign in" | Session expired. Click **Sign In** to re-authenticate. |
+| Browser doesn't open | Check default browser settings. Copy the URL from the Aurocode output panel manually. |
+| Frequent re-authentication | Check org security policies. Ensure you're not clearing IDE secrets. Try a full sign-out/sign-in. |
+| Can't access organization | Verify membership at [app.aurocode.bot](https://app.aurocode.bot). Ask your admin about permissions. Sign out and back in. |

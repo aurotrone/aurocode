@@ -1,0 +1,22 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "..",
+		"noEmit": true,
+		"paths": {
+			"@aurocode/agents": ["../agents/src/index.ts"],
+			"@aurocode/agents/*": ["../agents/src/*", "../agents/src/*/index.ts"],
+			"@aurocode/llms": ["../llms/src/index.ts"],
+			"@aurocode/llms/browser": ["../llms/src/index.browser.ts"],
+			"@aurocode/shared": ["../shared/src/index.ts"],
+			"@aurocode/shared/automation": ["../shared/src/automation/index.ts"],
+			"@aurocode/shared/browser": ["../shared/src/index.browser.ts"],
+			"@aurocode/shared/db": ["../shared/src/db/index.ts"],
+			"@aurocode/shared/storage": ["../shared/src/storage/index.ts"],
+			"@aurocode/shared/types": ["../shared/src/types/index.ts"],
+			"@aurocode/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
+		}
+	},
+	"include": ["src/**/*"],
+	"exclude": ["node_modules", "dist", "fixtures"]
+}

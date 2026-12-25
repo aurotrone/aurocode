@@ -1,0 +1,58 @@
+{
+	"extends": "../../apps/tsconfig.apps.json",
+	"compilerOptions": {
+		// Environment setup & latest features
+		"lib": ["ESNext"],
+		"types": ["bun"],
+		"target": "ESNext",
+		"module": "Preserve",
+		"moduleDetection": "force",
+		"jsx": "react-jsx",
+		"allowJs": true,
+
+		// Bundler mode
+		"moduleResolution": "bundler",
+		"allowImportingTsExtensions": true,
+		"verbatimModuleSyntax": true,
+		"noEmit": true,
+
+		// Best practices
+		"strict": true,
+		"skipLibCheck": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": false,
+		"noImplicitOverride": true,
+
+		// Some stricter flags (disabled by default)
+		"noUnusedLocals": false,
+		"noUnusedParameters": false,
+		"noPropertyAccessFromIndexSignature": false,
+		"paths": {
+			"@aurocode/agents": ["../packages/agents/src/index.ts"],
+			"@aurocode/agents/*": [
+				"../packages/agents/src/*",
+				"../packages/agents/src/*/index.ts"
+			],
+			"@aurocode/aurocode-hub": ["./aurocode-hub/src/server.ts"],
+			"@aurocode/core": ["../packages/core/src/index.ts"],
+			"@aurocode/core/hub/daemon-entry": [
+				"../packages/core/src/hub/daemon/entry.ts"
+			],
+			"@aurocode/core/*": [
+				"../packages/core/src/*",
+				"../packages/core/src/*/index.ts"
+			],
+			"@aurocode/core/telemetry": [
+				"../packages/core/src/services/telemetry/index.ts"
+			],
+			"@aurocode/llms": ["../packages/llms/src/index.ts"],
+			"@aurocode/shared": ["../packages/shared/src/index.ts"],
+			"@aurocode/shared/storage": ["../packages/shared/src/storage/index.ts"],
+			"@aurocode/shared/db": ["../packages/shared/src/db/index.ts"],
+			"@aurocode/shared/*": [
+				"../packages/shared/src/*",
+				"../packages/shared/src/*/index.ts"
+			]
+		}
+	}
+}

@@ -1,0 +1,158 @@
+---
+title: "Installing Aurocode"
+description: "Choose your installation path: IDE Extension, CLI, SDK, or Kanban"
+---
+
+## Choose Your Install Path
+
+- [Desktop App](#desktop-app) — Aurocode as a native app
+- [IDE Extension](#ide-extension) — VS Code, Cursor, JetBrains, Windsurf, VSCodium, Antigravity
+- [CLI](#cli) — terminal workflows
+- [Kanban](#kanban) (preview) — easily manage multiple agents through a kanban board
+- [SDK](#sdk) — build with `@aurocode/sdk`
+
+## Desktop App
+
+Use this if you want Aurocode outside your editor, as a native desktop app with a dedicated workspace for running and managing agent sessions.
+
+<Steps>
+  <Step title="Download Aurocode Desktop">
+    Get the installer for your platform from [aurocode.bot/desktop](https://aurocode.bot/desktop). Available for macOS and Windows (Windows is currently in beta).
+  </Step>
+  <Step title="Choose a provider and model">
+    Select the provider and open weight model of your choice. Aurocode Desktop is an open source app for open weight models, so you bring your own model access.
+  </Step>
+  <Step title="Start a session">
+    Run sessions in parallel, schedule recurring tasks, and import sessions from other coding agents to continue in Aurocode.
+  </Step>
+</Steps>
+
+More details: [Aurocode Desktop](/usage/aurocode-desktop), and for remote machines [Aurocode Desktop SSH](/usage/aurocode-desktop-ssh)
+
+## IDE Extension
+
+Use this if you want Aurocode inside your editor UI.
+
+<Tabs>
+  <Tab title="VS Code / Cursor / Windsurf / VSCodium / Antigravity">
+    <Steps>
+      <Step title="Open Extensions">
+        Press `Ctrl/Cmd + Shift + X`.
+      </Step>
+      <Step title="Search for Aurocode">
+        Type `Aurocode`.
+      </Step>
+      <Step title="Install">
+        Click **Install** on the Aurocode extension.
+      </Step>
+      <Step title="Open Aurocode">
+        Find Aurocode in the extension sidebar.
+      </Step>
+      <Step title="Authorize with Aurocode">
+        After installing the extension, complete provider setup in Aurocode settings. Use the Aurocode Provider for pay-as-you-go access, AurocodePass for a flat monthly subscription, or bring your own provider key.
+
+        [Authorize with Aurocode](/getting-started/authorizing-with-aurocode)
+      </Step>
+    </Steps>
+
+    <Note>
+    Windsurf and VSCodium use Open VSX. The install flow is the same.
+    </Note>
+  </Tab>
+
+  <Tab title="JetBrains">
+    <Steps>
+      <Step title="Open Plugins Marketplace">
+        **Settings** → **Plugins** → **Marketplace**.
+      </Step>
+      <Step title="Install Aurocode">
+        Search `Aurocode`, click **Install**, then restart the IDE.
+      </Step>
+      <Step title="Open Aurocode">
+        **View** → **Tool Windows** → **Aurocode**.
+      </Step>
+      <Step title="Authorize with Aurocode">
+        After installing the extension, complete provider setup in Aurocode settings. Use the Aurocode Provider for pay-as-you-go access, AurocodePass for a flat monthly subscription, or bring your own provider key.
+
+        [Authorize with Aurocode](/getting-started/authorizing-with-aurocode)
+      </Step>
+    </Steps>
+
+    Alternative: install from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/28247-aurocode).
+  </Tab>
+</Tabs>
+
+## CLI
+
+Use this if you want Aurocode in terminal workflows (interactive + automation).
+
+<Steps>
+  <Step title="Install Node.js">
+    Install Node.js 20+ (22 recommended).
+  </Step>
+  <Step title="Install CLI">
+    ```bash
+    npm install -g aurocode
+    ```
+  </Step>
+  <Step title="Authenticate">
+    ```bash
+    aurocode auth
+    ```
+  </Step>
+  <Step title="Run Aurocode">
+    ```bash
+    aurocode
+    # or
+    aurocode "your task"
+    ```
+  </Step>
+</Steps>
+
+More details: [CLI Installation & Setup](/usage/cli-overview)
+
+## Kanban
+
+Use this if you want task-board workflows with agent execution.
+
+<Steps>
+  <Step title="Install Node.js">
+    Install Node.js 18+.
+  </Step>
+  <Step title="Launch Kanban">
+    ```bash
+    npx kanban
+    ```
+  </Step>
+</Steps>
+
+More details: [Kanban](/usage/kanban)
+
+## SDK
+
+Use this if you are building your own app/agent on top of Aurocode.
+
+<Steps>
+  <Step title="Create project">
+    ```bash
+    mkdir my-agent && cd my-agent
+    npm init -y
+    ```
+  </Step>
+  <Step title="Install SDK">
+    ```bash
+    npm install @aurocode/sdk
+    ```
+  </Step>
+  <Step title="Build and run">
+    Browse SDK examples to run your first agent.
+  </Step>
+</Steps>
+
+Start here: [SDK Examples](/sdk/examples)
+
+
+## Need Help?
+
+- [Troubleshooting](/troubleshooting/networking-and-proxies)
+- [Discord community](https://discord.gg/aurocode)

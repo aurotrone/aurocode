@@ -1,0 +1,5 @@
+export const AUROCODE_HUB_PORT = 25463; // AUROCODE
+export const AUROCODE_HUB_DEV_PORT = 25466; // USED IN DEV ENV ONLY, to avoid conflicts with production AUROCODE HUB
+export const AUROCODE_DEFAULT_RPC_PORT = 4317;
+export const RPC_ADDRESS_BASE = "127.0.0.1";
+export const AUROCODE_DEFAULT_RPC_ADDRESS = `${RPC_ADDRESS_BASE}:${AUROCODE_DEFAULT_RPC_PORT}`;

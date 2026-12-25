@@ -1,0 +1,12 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"baseUrl": ".",
+		"rootDir": "..",
+		"paths": {
+			"@aurocode/agents": ["../agents/src/index.ts"],
+			"@aurocode/shared": ["../shared/src/index.ts"],
+			"@aurocode/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
+		}
+	}
+}

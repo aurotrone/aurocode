@@ -1,0 +1,291 @@
+@import "./control-sizes.css";
+
+/* Preserve native visibility even when a control has host layout utilities. */
+.aurocode-ui-button[hidden]:not([hidden="until-found"]) {
+	display: none;
+}
+
+/* Keep defaults below host utilities; icon geometry is owned by the button size. */
+@layer components {
+	.aurocode-ui-button {
+		--aurocode-ui-button-height: initial;
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 4);
+		box-sizing: border-box;
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: var(--aurocode-ui-button-height);
+		margin: 0;
+		border: 0 solid transparent;
+		padding: 0;
+		padding-inline: var(--aurocode-ui-button-padding-inline, 0);
+		border-radius: var(--radius-lg);
+		background-color: transparent;
+		color: inherit;
+		font: inherit;
+		font-weight: var(--font-weight-normal);
+		text-align: center;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.aurocode-ui-button:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+
+	.aurocode-ui-button:is(:disabled, [data-disabled], [aria-disabled="true"]) {
+		pointer-events: none;
+		opacity: 0.5;
+	}
+
+	.aurocode-ui-button > .aurocode-ui-button__icon {
+		width: var(--aurocode-ui-button-icon-size);
+		height: var(--aurocode-ui-button-icon-size);
+		pointer-events: none;
+		flex-shrink: 0;
+	}
+
+	.aurocode-ui-button[data-icon-tone="muted"] > .aurocode-ui-button__icon {
+		color: var(--muted-foreground);
+	}
+
+	/* Legacy child icons keep size-based defaults and explicit size overrides. */
+	.aurocode-ui-button-legacy-icons svg {
+		pointer-events: none;
+		flex-shrink: 0;
+	}
+
+	.aurocode-ui-button-legacy-icons svg:not([class*="size-"]) {
+		width: var(--aurocode-ui-button-icon-size);
+		height: var(--aurocode-ui-button-icon-size);
+	}
+
+	/* Tighten only the marked edge; logical properties also handle RTL. */
+	.aurocode-ui-button:not(.aurocode-ui-icon-button):has(
+			> .aurocode-ui-button__icon[data-icon="leading"]
+		) {
+		padding-inline-start: var(
+			--aurocode-ui-button-leading-padding,
+			var(--aurocode-ui-button-padding-inline, 0)
+		);
+	}
+
+	.aurocode-ui-button:not(.aurocode-ui-icon-button):has(
+			> .aurocode-ui-button__icon[data-icon="trailing"]
+		) {
+		padding-inline-end: var(
+			--aurocode-ui-button-trailing-padding,
+			var(--aurocode-ui-button-padding-inline, 0)
+		);
+	}
+
+	.aurocode-ui-button-xs {
+		--aurocode-ui-button-height: var(--aurocode-ui-control-height);
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 3);
+		--aurocode-ui-button-padding-inline: calc(var(--spacing, 0.25rem) * 2.5);
+		--aurocode-ui-button-leading-padding: calc(var(--spacing, 0.25rem) * 1.5);
+		--aurocode-ui-button-trailing-padding: calc(var(--spacing, 0.25rem) * 1.5);
+		border-radius: var(--aurocode-ui-control-radius);
+		gap: calc(var(--spacing, 0.25rem) * 1.5);
+		font-size: var(--text-xs);
+		line-height: var(--text-xs--line-height);
+		letter-spacing: var(--text-xs--letter-spacing);
+	}
+
+	.aurocode-ui-icon-button.aurocode-ui-button-xs {
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 3.5);
+	}
+
+	.aurocode-ui-button-sm {
+		--aurocode-ui-button-height: var(--aurocode-ui-control-height);
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 3.5);
+		--aurocode-ui-button-padding-inline: calc(var(--spacing, 0.25rem) * 3);
+		--aurocode-ui-button-leading-padding: calc(var(--spacing, 0.25rem) * 1.8);
+		--aurocode-ui-button-trailing-padding: calc(var(--spacing, 0.25rem) * 1.8);
+		border-radius: var(--aurocode-ui-control-radius);
+		gap: calc(var(--spacing, 0.25rem) * 1.5);
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+		letter-spacing: var(--text-sm--letter-spacing);
+	}
+
+	.aurocode-ui-icon-button.aurocode-ui-button-sm {
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 4);
+	}
+
+	.aurocode-ui-button-md {
+		--aurocode-ui-button-height: var(--aurocode-ui-control-height);
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 4);
+		--aurocode-ui-button-padding-inline: calc(var(--spacing, 0.25rem) * 3.5);
+		--aurocode-ui-button-leading-padding: calc(var(--spacing, 0.25rem) * 2);
+		--aurocode-ui-button-trailing-padding: calc(var(--spacing, 0.25rem) * 2);
+		border-radius: var(--aurocode-ui-control-radius);
+		gap: calc(var(--spacing, 0.25rem) * 2);
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+		letter-spacing: var(--text-sm--letter-spacing);
+	}
+
+	.aurocode-ui-button-lg {
+		--aurocode-ui-button-height: var(--aurocode-ui-control-height);
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 4);
+		--aurocode-ui-button-padding-inline: calc(var(--spacing, 0.25rem) * 4);
+		--aurocode-ui-button-leading-padding: calc(var(--spacing, 0.25rem) * 2.5);
+		--aurocode-ui-button-trailing-padding: calc(var(--spacing, 0.25rem) * 3);
+		border-radius: var(--aurocode-ui-control-radius);
+		gap: calc(var(--spacing, 0.25rem) * 2.5);
+		font-size: var(--text-md);
+		line-height: var(--text-md--line-height);
+		letter-spacing: var(--text-md--letter-spacing);
+	}
+
+	.aurocode-ui-icon-button.aurocode-ui-button-lg {
+		--aurocode-ui-button-icon-size: calc(var(--spacing, 0.25rem) * 5);
+	}
+
+	.aurocode-ui-icon-button {
+		width: var(--aurocode-ui-button-height);
+		padding: 0;
+		gap: 0;
+	}
+
+	.aurocode-ui-button-primary.aurocode-ui-button-accent {
+		background-color: var(--primary);
+		color: var(--primary-foreground);
+	}
+
+	.aurocode-ui-button-primary.aurocode-ui-button-neutral {
+		background-color: var(--neutral-12);
+		color: var(--neutral-1);
+	}
+
+	:where(.dark) .aurocode-ui-button-primary.aurocode-ui-button-neutral,
+	.aurocode-ui-button-primary.aurocode-ui-button-neutral.dark {
+		font-weight: var(--font-weight-medium);
+	}
+
+	.aurocode-ui-button-primary.aurocode-ui-button-destructive {
+		background-color: var(--destructive);
+		color: var(--destructive-foreground);
+	}
+
+	.aurocode-ui-button-secondary,
+	.aurocode-ui-button-ghost {
+		font-weight: var(--font-weight-medium);
+	}
+
+	/* Tinted surfaces need stronger text than the shared solid-fill colors. */
+	.aurocode-ui-button-secondary.aurocode-ui-button-accent {
+		background-color: var(--accent);
+		color: var(--accent-foreground);
+		box-shadow: 0 0 0 1px var(--accent-a4);
+	}
+
+	.aurocode-ui-button-secondary.aurocode-ui-button-neutral {
+		background-color: var(--neutral-a2);
+		color: var(--foreground);
+		box-shadow: 0 0 0 1px var(--neutral-a5);
+	}
+
+	.aurocode-ui-button-secondary.aurocode-ui-button-destructive {
+		background-color: var(--error-surface);
+		color: var(--error-text);
+		box-shadow: 0 0 0 1px var(--error-border);
+	}
+
+	.aurocode-ui-button-ghost.aurocode-ui-button-accent {
+		color: var(--accent-foreground);
+	}
+
+	.aurocode-ui-button-ghost.aurocode-ui-button-neutral {
+		color: var(--muted-foreground);
+	}
+
+	.aurocode-ui-button-ghost.aurocode-ui-button-destructive {
+		color: var(--error-text);
+	}
+
+	@media (hover: hover) {
+		.aurocode-ui-button-primary.aurocode-ui-button-accent:hover {
+			background-color: var(--primary-emphasis);
+		}
+
+		.aurocode-ui-button-primary.aurocode-ui-button-neutral:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--neutral-12) 90%,
+				var(--neutral-1)
+			);
+		}
+
+		.aurocode-ui-button-primary.aurocode-ui-button-destructive:hover {
+			background-color: color-mix(in srgb, var(--destructive) 90%, #000);
+		}
+
+		.aurocode-ui-button-secondary.aurocode-ui-button-accent:hover {
+			background-color: var(--accent-4);
+		}
+
+		.aurocode-ui-button-secondary.aurocode-ui-button-neutral:hover {
+			background-color: var(--neutral-3);
+		}
+
+		.aurocode-ui-button-secondary.aurocode-ui-button-destructive:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--error-surface),
+				var(--error-text) 4%
+			);
+		}
+
+		.aurocode-ui-button-ghost.aurocode-ui-button-accent:hover {
+			background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+		}
+
+		.aurocode-ui-button-ghost.aurocode-ui-button-neutral:hover {
+			background-color: var(--surface-hover);
+			color: var(--foreground);
+		}
+
+		.aurocode-ui-button-ghost.aurocode-ui-button-destructive:hover {
+			background-color: color-mix(in srgb, var(--error-text) 6%, transparent);
+		}
+	}
+
+	@media (forced-colors: active) {
+		.aurocode-ui-button:focus-visible {
+			outline-color: Highlight;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.aurocode-ui-button__icon--loading {
+			animation: aurocode-ui-button-loading-spin 1s linear infinite;
+		}
+
+		.aurocode-ui-button:not([data-press-scale="false"]) {
+			/* Keep SVG pixel snapping consistent before, during, and after a press. */
+			will-change: scale;
+			transition: scale 40ms ease-out;
+		}
+
+		.aurocode-ui-button:active:not(
+				:disabled,
+				[data-disabled],
+				[aria-disabled="true"],
+				[data-press-scale="false"]
+			) {
+			scale: var(--aurocode-ui-button-press-scale, 0.98);
+		}
+	}
+}
+
+@keyframes aurocode-ui-button-loading-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

@@ -1,0 +1,19 @@
+.aurocode-ui-agent-quick-actions,
+.aurocode-ui-agent-quick-actions__item {
+	box-sizing: border-box;
+	border-style: solid;
+}
+
+.aurocode-ui-agent-quick-actions__item {
+	font: inherit;
+}
+
+.aurocode-ui-agent-quick-actions__item:hover:not(:disabled) {
+	background: color-mix(in oklab, var(--background) 55%, transparent);
+}
+
+.aurocode-ui-agent-quick-actions__item:hover:not(:disabled)
+	.aurocode-ui-agent-quick-actions__arrow {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}

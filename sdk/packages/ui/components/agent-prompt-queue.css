@@ -1,0 +1,20 @@
+.aurocode-ui-agent-prompt-queue__toggle,
+.aurocode-ui-agent-prompt-queue__editor {
+	box-sizing: border-box;
+	font-family: inherit;
+	font-style: inherit;
+	font-variant: inherit;
+}
+
+.aurocode-ui-agent-prompt-queue__action {
+	font: inherit;
+}
+
+.aurocode-ui-agent-prompt-queue__editor {
+	border-style: solid;
+	font-weight: inherit;
+}
+
+.aurocode-ui-agent-prompt-queue__items[hidden] {
+	display: none;
+}

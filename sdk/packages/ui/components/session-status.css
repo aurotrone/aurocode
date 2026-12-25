@@ -1,0 +1,19 @@
+.aurocode-ui-session-status {
+	--aurocode-ui-session-status-color: var(--neutral-a4);
+}
+
+.aurocode-ui-session-status__dot {
+	background: var(--aurocode-ui-session-status-color);
+}
+
+.aurocode-ui-session-status--neutral .aurocode-ui-session-status__dot {
+	visibility: hidden;
+}
+
+.aurocode-ui-session-status--running {
+	--aurocode-ui-session-status-color: var(--primary);
+}
+
+.aurocode-ui-session-status--error {
+	--aurocode-ui-session-status-color: var(--error-text);
+}

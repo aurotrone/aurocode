@@ -1,0 +1,9 @@
+{
+	"shortcuts": [
+		{
+			"label": "Build & Link CLI",
+			"command": "bun -F @aurocode/cli build && bun -F @aurocode/cli link",
+			"icon": "play"
+		}
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"baseUrl": ".",
+		"rootDir": "..",
+		"noEmit": true,
+		"noUnusedLocals": false,
+		"noUnusedParameters": false,
+		"paths": {
+			"@aurocode/agents": ["../agents/src/index.ts"],
+			"@aurocode/agents/*": ["../agents/src/*", "../agents/src/*/index.ts"],
+			"@aurocode/llms": ["../llms/src/index.ts"],
+			"@aurocode/shared": ["../shared/src/index.ts"],
+			"@aurocode/shared/*": ["../shared/src/*", "../shared/src/*/index.ts"]
+		}
+	},
+	"include": ["scripts/**/*", "src/**/*"]
+}

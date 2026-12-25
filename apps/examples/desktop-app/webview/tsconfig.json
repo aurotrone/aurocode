@@ -1,0 +1,27 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"paths": {
+			"@/*": ["./*"],
+			"@aurocode/agents": ["../../../../sdk/packages/agents/src/index.ts"],
+			"@aurocode/core": ["../../../../sdk/packages/core/src/index.ts"],
+			"@aurocode/shared": ["../../../../sdk/packages/shared/src/index.ts"],
+			"@aurocode/shared/storage": [
+				"../../../../sdk/packages/shared/src/storage/index.ts"
+			],
+			"@aurocode/shared/db": ["../../../../sdk/packages/shared/src/db/index.ts"],
+			"@aurocode/shared/*": [
+				"../../../../sdk/packages/shared/src/*",
+				"../../../../sdk/packages/shared/src/*/index.ts"
+			]
+		}
+	},
+	"include": [
+		"next-env.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		".next/types/**/*.ts",
+		".next/dev/types/**/*.ts"
+	],
+	"exclude": ["node_modules"]
+}

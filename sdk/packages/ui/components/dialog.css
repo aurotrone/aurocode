@@ -1,0 +1,218 @@
+@layer components {
+	/* Shared presentation for Dialog and AlertDialog; their Radix primitives own behavior. */
+	.aurocode-dialog__overlay {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		background: rgb(0 0 0 / 50%);
+	}
+
+	.aurocode-dialog__content {
+		--aurocode-dialog-padding-inline: 1rem;
+		--aurocode-dialog-padding-block: 1.5rem;
+		box-sizing: border-box;
+		position: fixed;
+		top: 50%;
+		left: 50%;
+		z-index: 50;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		width: calc(100% - 2rem);
+		max-width: 40rem;
+		max-height: min(48rem, calc(100dvh - 2rem));
+		translate: -50% -50%;
+		/* The body owns normal scrolling; this is the fallback when dialog chrome alone is too tall. */
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border-radius: var(--radius-xl);
+		background: var(--background);
+		color: var(--foreground);
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+		letter-spacing: var(--text-sm--letter-spacing);
+		font-weight: var(--font-weight-normal);
+		box-shadow:
+			0 0 0 1px var(--border),
+			0 10px 15px -3px rgb(0 0 0 / 10%),
+			0 4px 6px -4px rgb(0 0 0 / 10%);
+		outline: none;
+	}
+	.aurocode-dialog__content[data-size="sm"] {
+		max-width: 32rem;
+	}
+	.aurocode-dialog__content[data-size="lg"] {
+		max-width: 48rem;
+	}
+
+	.aurocode-dialog__header {
+		box-sizing: border-box;
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		min-width: 0;
+		gap: 0.4rem;
+		padding: var(--aurocode-dialog-padding-block)
+			var(--aurocode-dialog-padding-inline);
+		overflow-wrap: anywhere;
+	}
+	/* Bound rich descriptions without taking space from host-owned scrolling bodies. */
+	.aurocode-dialog__content > .aurocode-dialog__header {
+		max-height: min(20rem, 40dvh);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	.aurocode-dialog__title {
+		margin: 0;
+		font-size: var(--text-xl);
+		line-height: var(--text-xl--line-height);
+		letter-spacing: var(--text-xl--letter-spacing);
+		font-weight: var(--font-weight-medium);
+	}
+	.aurocode-dialog__content[data-has-close="true"] .aurocode-dialog__title {
+		padding-inline-end: 1.5rem;
+	}
+	.aurocode-dialog__description {
+		color: var(--muted-foreground);
+		font-size: var(--text-sm);
+		line-height: var(--text-sm--line-height);
+		letter-spacing: var(--text-sm--letter-spacing);
+	}
+	.aurocode-dialog__description > * + * {
+		margin-top: 8px;
+	}
+	.aurocode-dialog__body {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		min-height: 0;
+		gap: 1.5rem;
+		/* Keep children's 1px shadow outlines inside the scroll viewport. */
+		padding: 1px var(--aurocode-dialog-padding-inline)
+			var(--aurocode-dialog-padding-block);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+	/* Confirmations scroll their title and description along with any details. */
+	.aurocode-dialog__body--with-header {
+		padding-top: var(--aurocode-dialog-padding-block);
+	}
+	.aurocode-dialog__body > .aurocode-dialog__header {
+		padding: 0;
+	}
+	.aurocode-dialog__body:focus-visible,
+	.aurocode-dialog__header:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: -2px;
+	}
+	.aurocode-dialog__body > * {
+		flex-shrink: 0;
+	}
+	.aurocode-dialog__body[data-layout="contained"] {
+		flex: 1;
+		overflow: hidden;
+	}
+	.aurocode-dialog__body[data-layout="contained"] > * {
+		min-height: 0;
+		flex-shrink: 1;
+	}
+	.aurocode-dialog__footer {
+		display: flex;
+		flex: none;
+		flex-direction: column-reverse;
+		gap: 0.5rem;
+		box-shadow: 0 -1px 0 0 var(--border);
+		background: var(--surface-2);
+		padding: 1rem;
+	}
+	.aurocode-dialog__footer > :is(button, .aurocode-ui-button) {
+		min-width: 0;
+		flex-shrink: 1;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+	.aurocode-dialog__footer > .aurocode-ui-button {
+		/* Preserve the size variant's height until a wrapped label needs more room. */
+		min-height: min-content;
+		padding-block: calc(var(--spacing, 0.25rem) * 1.5);
+	}
+	.aurocode-dialog__close {
+		position: absolute;
+		top: 0.8rem;
+		inset-inline-end: 0.8rem;
+	}
+	@media (min-width: 640px) {
+		.aurocode-dialog__content {
+			--aurocode-dialog-padding-inline: 1.3rem;
+			--aurocode-dialog-padding-block: 1.3rem;
+		}
+		.aurocode-dialog__footer {
+			flex-direction: row;
+			justify-content: flex-end;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.aurocode-dialog__content {
+			outline: 1px solid CanvasText;
+		}
+	}
+
+	/* Shared motion stays below host utilities, like the surface styles. */
+	.aurocode-dialog__overlay[data-state="open"] {
+		animation: aurocode-dialog-fade-in 64ms ease-out;
+	}
+	.aurocode-dialog__overlay[data-state="closed"] {
+		animation: aurocode-dialog-fade-out 40ms ease-in;
+	}
+	.aurocode-dialog__content[data-state="open"] {
+		animation: aurocode-dialog-enter 64ms ease-out;
+	}
+	.aurocode-dialog__content[data-state="closed"] {
+		animation: aurocode-dialog-exit 40ms ease-in;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.aurocode-dialog__overlay[data-state],
+		.aurocode-dialog__content[data-state] {
+			animation: none;
+		}
+	}
+}
+@keyframes aurocode-dialog-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes aurocode-dialog-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+@keyframes aurocode-dialog-enter {
+	from {
+		opacity: 0;
+		scale: 0.95;
+	}
+	to {
+		opacity: 1;
+		scale: 1;
+	}
+}
+@keyframes aurocode-dialog-exit {
+	from {
+		opacity: 1;
+		scale: 1;
+	}
+	to {
+		opacity: 0;
+		scale: 0.95;
+	}
+}

@@ -1,0 +1,26 @@
+/* Resolve shared geometry on each control so nested theme overrides still apply. */
+@layer components {
+	.aurocode-ui-control-size-xs,
+	.aurocode-ui-button-xs {
+		--aurocode-ui-control-height: calc(7 * var(--spacing, 0.25rem));
+		--aurocode-ui-control-radius: var(--radius-md);
+	}
+
+	.aurocode-ui-control-size-sm,
+	.aurocode-ui-button-sm {
+		--aurocode-ui-control-height: calc(8 * var(--spacing, 0.25rem));
+		--aurocode-ui-control-radius: var(--radius-md);
+	}
+
+	.aurocode-ui-control-size-md,
+	.aurocode-ui-button-md {
+		--aurocode-ui-control-height: calc(9 * var(--spacing, 0.25rem));
+		--aurocode-ui-control-radius: var(--radius-lg);
+	}
+
+	.aurocode-ui-control-size-lg,
+	.aurocode-ui-button-lg {
+		--aurocode-ui-control-height: calc(10 * var(--spacing, 0.25rem));
+		--aurocode-ui-control-radius: var(--radius-lg);
+	}
+}

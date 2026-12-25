@@ -1,0 +1,53 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"lib": ["ES2022"],
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"paths": {
+			"@aurocode/agents": ["./packages/agents/src/index.ts"],
+			"@aurocode/agents/*": [
+				"./packages/agents/src/*",
+				"./packages/agents/src/*/index.ts"
+			],
+			"@aurocode/aurocode-hub": ["./apps/aurocode-hub/src/server.ts"],
+			"@aurocode/core": ["./packages/core/src/index.ts"],
+			"@aurocode/core/hub": ["./packages/core/src/hub/index.ts"],
+			"@aurocode/core/hub/daemon-entry": [
+				"./packages/core/src/hub/daemon/entry.ts"
+			],
+			"@aurocode/core/telemetry": [
+				"./packages/core/src/services/telemetry/index.ts"
+			],
+			"@aurocode/core/*": [
+				"./packages/core/src/*",
+				"./packages/core/src/*/index.ts"
+			],
+			"@aurocode/llms": ["./packages/llms/src/index.ts"],
+			"@aurocode/llms/browser": ["./packages/llms/src/index.browser.ts"],
+			"@aurocode/sdk": ["./packages/sdk/src/index.ts"],
+			"@aurocode/shared": ["./packages/shared/src/index.ts"],
+			"@aurocode/shared/automation": ["./packages/shared/src/automation/index.ts"],
+			"@aurocode/shared/browser": ["./packages/shared/src/index.browser.ts"],
+			"@aurocode/shared/db": ["./packages/shared/src/db/index.ts"],
+			"@aurocode/shared/storage": ["./packages/shared/src/storage/index.ts"],
+			"@aurocode/shared/types": ["./packages/shared/src/types/index.ts"],
+			"@aurocode/shared/*": [
+				"./packages/shared/src/*",
+				"./packages/shared/src/*/index.ts"
+			]
+		}
+	},
+	"include": ["**/*.ts", "**/*.tsx", "**/bun.mts", "../vitest.config.ts"],
+	"exclude": [
+		"node_modules",
+		"**/dist/**",
+		"**/.next/**",
+		"packages/gateway/**"
+	]
+}
